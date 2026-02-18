@@ -1,3 +1,6 @@
+/**
+ * Archivo principal del servidor (Punto de entrada).
+ */
 import express from "express";
 import { sequelize } from "./config/db.js";
 
@@ -10,9 +13,11 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 
+// Middleware para procesar datos JSON
 app.use(express.json());
 
 // Dynamic API Routes Registration
+// Registro dinámico de rutas
 const routesPath = path.join(__dirname, "routes");
 const routeFiles = fs.readdirSync(routesPath).filter(file => file.endsWith(".routes.js"));
 

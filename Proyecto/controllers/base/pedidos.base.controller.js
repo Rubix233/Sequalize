@@ -1,6 +1,10 @@
+/**
+ * Controlador Base para Pedidos.
+ */
 import { PedidosService } from '../../services/pedidos.service.js';
 
 export class PedidosBaseController {
+    /** GET / - Listar todos los pedidos */
     async getAll(req, res) {
         try {
             const data = await PedidosService.getAll();

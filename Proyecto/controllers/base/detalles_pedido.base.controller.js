@@ -1,6 +1,10 @@
+/**
+ * Controlador Base para Detalles de Pedido.
+ */
 import { DetallesPedidoService } from '../../services/detalles_pedido.service.js';
 
 export class DetallesPedidoBaseController {
+    /** GET / - Listar todos los detalles de pedido */
     async getAll(req, res) {
         try {
             const data = await DetallesPedidoService.getAll();

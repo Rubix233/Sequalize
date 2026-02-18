@@ -1,3 +1,6 @@
+/**
+ * Controlador específico para Detalles de Pedido.
+ */
 import { DetallesPedidoBaseController } from './base/detalles_pedido.base.controller.js';
 
 class DetallesPedidoController extends DetallesPedidoBaseController {

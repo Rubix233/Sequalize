@@ -1,12 +1,16 @@
+/**
+ * Rutas para el recurso Productos.
+ */
 import express from 'express';
 import controller from '../controllers/productos.controller.js';
 
 const router = express.Router();
 
-router.get('/', (req, res) => controller.getAll(req, res));
-router.get('/:id', (req, res) => controller.getById(req, res));
-router.post('/', (req, res) => controller.create(req, res));
-router.put('/:id', (req, res) => controller.update(req, res));
-router.delete('/:id', (req, res) => controller.delete(req, res));
+// Definición de endpoints CRUD
+router.get('/', (req, res) => controller.getAll(req, res));          // Obtener todos
+router.get('/:id', (req, res) => controller.getById(req, res));      // Obtener por ID
+router.post('/', (req, res) => controller.create(req, res));         // Crear nuevo
+router.put('/:id', (req, res) => controller.update(req, res));       // Actualizar por ID
+router.delete('/:id', (req, res) => controller.delete(req, res));    // Eliminar por ID
 
 export default router;

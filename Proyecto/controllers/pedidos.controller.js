@@ -1,3 +1,6 @@
+/**
+ * Controlador específico para Pedidos.
+ */
 import { PedidosBaseController } from './base/pedidos.base.controller.js';
 
 class PedidosController extends PedidosBaseController {

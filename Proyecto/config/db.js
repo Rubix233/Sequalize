@@ -1,3 +1,6 @@
+/**
+ * Configuración de la conexión a la base de datos.
+ */
 import { Sequelize } from "sequelize";
 import dotenv from "dotenv";
 
@@ -10,7 +13,7 @@ export const sequelize = new Sequelize(
     {
         host: process.env.DB_HOST || "localhost",
         dialect: process.env.DB_DIALECT || "mysql",
-        logging: false
+        logging: false // Desactiva logs de SQL
     }
 );
 

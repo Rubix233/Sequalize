@@ -1,6 +1,10 @@
+/**
+ * Controlador Base para Productos.
+ */
 import { ProductosService } from '../../services/productos.service.js';
 
 export class ProductosBaseController {
+    /** GET / - Listar todos los productos */
     async getAll(req, res) {
         try {
             const data = await ProductosService.getAll();

@@ -1,6 +1,10 @@
+/**
+ * Controlador Base para Clientes.
+ */
 import { ClientesService } from '../../services/clientes.service.js';
 
 export class ClientesBaseController {
+    /** GET / - Listar todos los clientes */
     async getAll(req, res) {
         try {
             const data = await ClientesService.getAll();

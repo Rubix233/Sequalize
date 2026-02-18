@@ -1,3 +1,6 @@
+/**
+ * Controlador específico para Productos.
+ */
 import { ProductosBaseController } from './base/productos.base.controller.js';
 
 class ProductosController extends ProductosBaseController {

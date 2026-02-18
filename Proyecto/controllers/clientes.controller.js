@@ -1,3 +1,6 @@
+/**
+ * Controlador específico para Clientes.
+ */
 import { ClientesBaseController } from './base/clientes.base.controller.js';
 
 class ClientesController extends ClientesBaseController {

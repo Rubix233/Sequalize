@@ -1,6 +1,11 @@
+/**
+ * Controlador Base para Categorías.
+ * Define la lógica estándar de respuesta HTTP para operaciones CRUD sobre Categorías.
+ */
 import { CategoriasService } from '../../services/categorias.service.js';
 
 export class CategoriasBaseController {
+    /** GET / - Obtener todas las categorías */
     async getAll(req, res) {
         try {
             const data = await CategoriasService.getAll();
@@ -10,6 +15,7 @@ export class CategoriasBaseController {
         }
     }
 
+    /** GET /:id - Obtener una categoría por su ID */
     async getById(req, res) {
         try {
             const data = await CategoriasService.getById(req.params.id);
@@ -20,6 +26,7 @@ export class CategoriasBaseController {
         }
     }
 
+    /** POST / - Crear una nueva categoría */
     async create(req, res) {
         try {
             const data = await CategoriasService.create(req.body);
@@ -29,6 +36,7 @@ export class CategoriasBaseController {
         }
     }
 
+    /** PUT /:id - Actualizar una categoría existente */
     async update(req, res) {
         try {
             const data = await CategoriasService.update(req.params.id, req.body);
@@ -39,6 +47,7 @@ export class CategoriasBaseController {
         }
     }
 
+    /** DELETE /:id - Eliminar una categoría */
     async delete(req, res) {
         try {
             const data = await CategoriasService.delete(req.params.id);
