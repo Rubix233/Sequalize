@@ -1,28 +1,24 @@
-/**
- * Servicio para la gestión de Clientes.
- */
-import { Clientes } from '../models/index.js';
-import Log from '../models/log.js';
+import { Clientes, Log } from '../models/index.js';
 
 export class ClientesService {
-    /** Obtiene todos los clientes registrados */
+    /** Obtiene todos los registros del modelo */
     static async getAll() {
         return await Clientes.findAll();
     }
 
-    /** Busca un cliente por su identificador único */
+    /** Obtiene un registro por su clave primaria */
     static async getById(id) {
         return await Clientes.findByPk(id);
     }
 
-    /** Registra un nuevo cliente y genera un log de la operación */
+    /** Crea un nuevo registro y registra la acción en el log */
     static async create(data) {
         const item = await Clientes.create(data);
         await Log.create({ log: `Creado Clientes con ID: ${item.id}` });
         return item;
     }
 
-    /** Actualiza la información de un cliente existente */
+    /** Actualiza un registro existente y registra la acción en el log */
     static async update(id, data) {
         const item = await Clientes.findByPk(id);
         if (item) {
@@ -32,7 +28,7 @@ export class ClientesService {
         return item;
     }
 
-    /** Elimina un cliente del sistema */
+    /** Elimina un registro por ID y registra la acción en el log */
     static async delete(id) {
         const item = await Clientes.findByPk(id);
         if (item) {

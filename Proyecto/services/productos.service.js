@@ -1,28 +1,24 @@
-/**
- * Servicio para la gestión de los Productos.
- */
-import { Productos } from '../models/index.js';
-import Log from '../models/log.js';
+import { Productos, Log } from '../models/index.js';
 
 export class ProductosService {
-    /** Obtiene el listado completo de productos */
+    /** Obtiene todos los registros del modelo */
     static async getAll() {
         return await Productos.findAll();
     }
 
-    /** Obtiene el detalle de un producto por su clave primaria */
+    /** Obtiene un registro por su clave primaria */
     static async getById(id) {
         return await Productos.findByPk(id);
     }
 
-    /** Crea un producto y añade una entrada al registro de auditoría */
+    /** Crea un nuevo registro y registra la acción en el log */
     static async create(data) {
         const item = await Productos.create(data);
         await Log.create({ log: `Creado Productos con ID: ${item.id}` });
         return item;
     }
 
-    /** Modifica los datos de un producto existente */
+    /** Actualiza un registro existente y registra la acción en el log */
     static async update(id, data) {
         const item = await Productos.findByPk(id);
         if (item) {
@@ -32,7 +28,7 @@ export class ProductosService {
         return item;
     }
 
-    /** Elimina un producto del sistema */
+    /** Elimina un registro por ID y registra la acción en el log */
     static async delete(id) {
         const item = await Productos.findByPk(id);
         if (item) {

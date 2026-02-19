@@ -1,10 +1,7 @@
-/**
- * Controlador Base para Pedidos.
- */
 import { PedidosService } from '../../services/pedidos.service.js';
 
 export class PedidosBaseController {
-    /** GET / - Listar todos los pedidos */
+    /** Endpoint: GET / - Obtener todos */
     async getAll(req, res) {
         try {
             const data = await PedidosService.getAll();
@@ -14,6 +11,7 @@ export class PedidosBaseController {
         }
     }
 
+    /** Endpoint: GET /:id - Obtener uno por ID */
     async getById(req, res) {
         try {
             const data = await PedidosService.getById(req.params.id);
@@ -24,6 +22,7 @@ export class PedidosBaseController {
         }
     }
 
+    /** Endpoint: POST / - Crear nuevo registro */
     async create(req, res) {
         try {
             const data = await PedidosService.create(req.body);
@@ -33,6 +32,7 @@ export class PedidosBaseController {
         }
     }
 
+    /** Endpoint: PUT /:id - Actualizar registro existente */
     async update(req, res) {
         try {
             const data = await PedidosService.update(req.params.id, req.body);
@@ -43,6 +43,7 @@ export class PedidosBaseController {
         }
     }
 
+    /** Endpoint: DELETE /:id - Eliminar registro */
     async delete(req, res) {
         try {
             const data = await PedidosService.delete(req.params.id);

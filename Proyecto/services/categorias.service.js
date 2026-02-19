@@ -1,29 +1,24 @@
-/**
- * Servicio para la gestión de las Categorías.
- * Contiene la lógica de negocio y comunicación con el modelo Categorias.
- */
-import { Categorias } from '../models/index.js';
-import Log from '../models/log.js';
+import { Categorias, Log } from '../models/index.js';
 
 export class CategoriasService {
-    /** Recupera todas las categorías de la base de datos */
+    /** Obtiene todos los registros del modelo */
     static async getAll() {
         return await Categorias.findAll();
     }
 
-    /** Busca una categoría específica por su ID */
+    /** Obtiene un registro por su clave primaria */
     static async getById(id) {
         return await Categorias.findByPk(id);
     }
 
-    /** Crea una nueva categoría y registra la acción en el log */
+    /** Crea un nuevo registro y registra la acción en el log */
     static async create(data) {
         const item = await Categorias.create(data);
         await Log.create({ log: `Creado Categorias con ID: ${item.id}` });
         return item;
     }
 
-    /** Actualiza una categoría existente y registra la acción en el log */
+    /** Actualiza un registro existente y registra la acción en el log */
     static async update(id, data) {
         const item = await Categorias.findByPk(id);
         if (item) {
@@ -33,7 +28,7 @@ export class CategoriasService {
         return item;
     }
 
-    /** Elimina una categoría por su ID y registra la acción en el log */
+    /** Elimina un registro por ID y registra la acción en el log */
     static async delete(id) {
         const item = await Categorias.findByPk(id);
         if (item) {

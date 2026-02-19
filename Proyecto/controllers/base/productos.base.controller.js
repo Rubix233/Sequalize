@@ -1,10 +1,7 @@
-/**
- * Controlador Base para Productos.
- */
 import { ProductosService } from '../../services/productos.service.js';
 
 export class ProductosBaseController {
-    /** GET / - Listar todos los productos */
+    /** Endpoint: GET / - Obtener todos */
     async getAll(req, res) {
         try {
             const data = await ProductosService.getAll();
@@ -14,6 +11,7 @@ export class ProductosBaseController {
         }
     }
 
+    /** Endpoint: GET /:id - Obtener uno por ID */
     async getById(req, res) {
         try {
             const data = await ProductosService.getById(req.params.id);
@@ -24,6 +22,7 @@ export class ProductosBaseController {
         }
     }
 
+    /** Endpoint: POST / - Crear nuevo registro */
     async create(req, res) {
         try {
             const data = await ProductosService.create(req.body);
@@ -33,6 +32,7 @@ export class ProductosBaseController {
         }
     }
 
+    /** Endpoint: PUT /:id - Actualizar registro existente */
     async update(req, res) {
         try {
             const data = await ProductosService.update(req.params.id, req.body);
@@ -43,6 +43,7 @@ export class ProductosBaseController {
         }
     }
 
+    /** Endpoint: DELETE /:id - Eliminar registro */
     async delete(req, res) {
         try {
             const data = await ProductosService.delete(req.params.id);

@@ -1,10 +1,7 @@
-/**
- * Controlador Base para Clientes.
- */
 import { ClientesService } from '../../services/clientes.service.js';
 
 export class ClientesBaseController {
-    /** GET / - Listar todos los clientes */
+    /** Endpoint: GET / - Obtener todos */
     async getAll(req, res) {
         try {
             const data = await ClientesService.getAll();
@@ -14,6 +11,7 @@ export class ClientesBaseController {
         }
     }
 
+    /** Endpoint: GET /:id - Obtener uno por ID */
     async getById(req, res) {
         try {
             const data = await ClientesService.getById(req.params.id);
@@ -24,6 +22,7 @@ export class ClientesBaseController {
         }
     }
 
+    /** Endpoint: POST / - Crear nuevo registro */
     async create(req, res) {
         try {
             const data = await ClientesService.create(req.body);
@@ -33,6 +32,7 @@ export class ClientesBaseController {
         }
     }
 
+    /** Endpoint: PUT /:id - Actualizar registro existente */
     async update(req, res) {
         try {
             const data = await ClientesService.update(req.params.id, req.body);
@@ -43,6 +43,7 @@ export class ClientesBaseController {
         }
     }
 
+    /** Endpoint: DELETE /:id - Eliminar registro */
     async delete(req, res) {
         try {
             const data = await ClientesService.delete(req.params.id);

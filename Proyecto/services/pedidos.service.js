@@ -1,28 +1,24 @@
-/**
- * Servicio para la gestión de Pedidos.
- */
-import { Pedidos } from '../models/index.js';
-import Log from '../models/log.js';
+import { Pedidos, Log } from '../models/index.js';
 
 export class PedidosService {
-    /** Lista todos los pedidos realizados */
+    /** Obtiene todos los registros del modelo */
     static async getAll() {
         return await Pedidos.findAll();
     }
 
-    /** Obtiene la información de un pedido concreto */
+    /** Obtiene un registro por su clave primaria */
     static async getById(id) {
         return await Pedidos.findByPk(id);
     }
 
-    /** Crea un nuevo pedido y registra la acción */
+    /** Crea un nuevo registro y registra la acción en el log */
     static async create(data) {
         const item = await Pedidos.create(data);
         await Log.create({ log: `Creado Pedidos con ID: ${item.id}` });
         return item;
     }
 
-    /** Actualiza el estado o datos de un pedido */
+    /** Actualiza un registro existente y registra la acción en el log */
     static async update(id, data) {
         const item = await Pedidos.findByPk(id);
         if (item) {
@@ -32,7 +28,7 @@ export class PedidosService {
         return item;
     }
 
-    /** Cancela o elimina un pedido del sistema */
+    /** Elimina un registro por ID y registra la acción en el log */
     static async delete(id) {
         const item = await Pedidos.findByPk(id);
         if (item) {

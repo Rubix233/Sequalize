@@ -9,6 +9,6 @@ export const {
     detalles_pedido: DetallesPedido,
     pedidos: Pedidos,
     productos: Productos,
-    Log: Log
+    andyjan: Andyjan,
+    log: Log
 } = models;
-

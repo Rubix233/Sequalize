@@ -3,6 +3,7 @@
  */
 import express from "express";
 import { sequelize } from "./config/db.js";
+import { Andyjan } from "./models/index.js";
 
 import fs from "fs";
 import path from "path";
@@ -42,4 +43,4 @@ for (const file of routeFiles) {
 
 const PORT = process.env.PORT || 4000;
 
-app.listen(PORT, () => console.log(`🚀 Servidor en http://localhost:${PORT}`));
+app.listen(PORT, () => console.log(`Servidor en http://localhost:${PORT}`));
